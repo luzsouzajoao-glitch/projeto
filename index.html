@@ -1,0 +1,217 @@
+Compreendido! Agora que ficou claro que você já tem a estrutura de dados e as funções rodando, o que você precisa é da folha de estilo (CSS) para vestir esse esqueleto e transformar o HTML/Java em um jogo visualmente atraente, moderno e responsivo.
+
+Considerando o tema Agro Forte e Sustentável, criei um design focado em tons de verde, terra e folhas, com um visual limpo que destaca a tomada de decisões.
+
+Aqui está o código CSS completo e isolado. Você pode colar este código dentro de uma tag <style></style> no seu HTML ou salvar em um arquivo chamado style.css:
+
+CSS
+
+
+/* ==========================================================================
+   FOLHA DE ESTILO: JOGO AGRO FORTE E SUSTENTÁVEL
+   ========================================================================== */
+
+/* --- Reset e Configurações de Base --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f1f8e9; /* Verde folha bem claro */
+    background-image: radial-gradient(#dcedc8 1px, transparent 1px);
+    background-size: 20px 20px; /* Textura sutil de fundo */
+    color: #2e7d32; /* Verde escuro para leitura confortável */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Container Principal do Jogo --- */
+.game-container {
+    background: #ffffff;
+    border: 3px solid #81c784;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.15);
+    padding: 30px;
+    width: 100%;
+    max-width: 700px;
+    transition: all 0.3s ease;
+}
+
+/* --- Cabeçalho e Títulos --- */
+header, .game-header {
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 2px dashed #c8e6c9;
+    padding-bottom: 15px;
+}
+
+h1 {
+    color: #1b5e20;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+h1 span {
+    color: #4caf50; /* Destaque para a sustentabilidade */
+}
+
+.subtitle {
+    color: #66bb6a;
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+/* --- Painel de Status / Placar --- */
+.score-board, .status-panel {
+    display: flex;
+    justify-content: space-between;
+    background: #e8f5e9;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 1.05rem;
+    border: 1px solid #c8e6c9;
+}
+
+.score-value {
+    color: #1b5e20;
+}
+
+/* --- Área de Cards / Opções de Tomada de Decisão --- */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Card Padrão (Estado Neutro) */
+.decision-card {
+    background: #fafafa;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.2s ease-in-out;
+}
+
+.decision-card:hover {
+    transform: translateY(-2px);
+    border-color: #a5d6a7;
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card-icon {
+    font-size: 2rem;
+    background: #f1f8e9;
+    padding: 10px;
+    border-radius: 50px;
+    min-width: 55px;
+    text-align: center;
+}
+
+.card-content h3 {
+    color: #2e7d32;
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.card-content p {
+    color: #616161;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* --- Classes de Feedback (Para você aplicar via Java/JS mudando a classe do elemento) --- */
+
+/* Quando a escolha sustentável é selecionada/correta */
+.decision-card.success-state {
+    background-color: #e8f5e9;
+    border-color: #4caf50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.2);
+}
+.decision-card.success-state h3 { color: #1b5e20; }
+
+/* Quando a escolha é prejudicial/incorreta */
+.decision-card.danger-state {
+    background-color: #ffebee;
+    border-color: #ef5350;
+    box-shadow: 0 0 10px rgba(239, 83, 80, 0.2);
+}
+.decision-card.danger-state h3 { color: #c62828; }
+.decision-card.danger-state .card-icon { background: #ffdee2; }
+
+/* --- Botões do Jogo --- */
+.btn-action {
+    display: block;
+    width: 100%;
+    background: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    text-align: center;
+}
+
+.btn-action:hover {
+    background: #388e3c;
+}
+
+.btn-action:disabled {
+    background: #bdbdbd;
+    cursor: not-allowed;
+}
+
+/* --- Telas de Alerta e Mensagens Finais --- */
+.alert-box {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: 600;
+    display: none; /* Controle o display via seu código Java/JS */
+}
+
+.alert-box.victory {
+    display: block;
+    background-color: #c8e6c9;
+    color: #1b5e20;
+    border: 2px solid #4caf50;
+}
+
+.alert-box.game-over {
+    display: block;
+    background-color: #ffcdd2;
+    color: #b71c1c;
+    border: 2px solid #ef5350;
+}
+
+/* --- Responsividade para telas menores --- */
+@media (max-width: 480px) {
+    .game-container {
+        padding: 15px;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    .decision-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
