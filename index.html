@@ -1,217 +1,708 @@
-Compreendido! Agora que ficou claro que você já tem a estrutura de dados e as funções rodando, o que você precisa é da folha de estilo (CSS) para vestir esse esqueleto e transformar o HTML/Java em um jogo visualmente atraente, moderno e responsivo.
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🌱 Agro Forte Sustentável | Jogo da Fazenda Ecológica</title>
+    <style>
+        /* ==================== CSS PURO DO JOGO AGRO FORTE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
 
-Considerando o tema Agro Forte e Sustentável, criei um design focado em tons de verde, terra e folhas, com um visual limpo que destaca a tomada de decisões.
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1e4d1a 0%, #0a2f0a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Trebuchet MS', system-ui, sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
 
-Aqui está o código CSS completo e isolado. Você pode colar este código dentro de uma tag <style></style> no seu HTML ou salvar em um arquivo chamado style.css:
+        /* Efeito de folhas flutuantes (CSS puro) */
+        @keyframes folhaFlutuar {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-120px) rotate(25deg); opacity: 0; }
+        }
 
-CSS
+        body::before {
+            content: "🍃🌿🍂";
+            position: absolute;
+            font-size: 2rem;
+            bottom: -20px;
+            left: 5%;
+            animation: folhaFlutuar 8s infinite ease-in-out;
+            pointer-events: none;
+        }
 
+        body::after {
+            content: "🌾🌱🍃";
+            position: absolute;
+            font-size: 2.2rem;
+            bottom: -30px;
+            right: 8%;
+            animation: folhaFlutuar 11s infinite ease-in-out 2s;
+            pointer-events: none;
+        }
 
-/* ==========================================================================
-   FOLHA DE ESTILO: JOGO AGRO FORTE E SUSTENTÁVEL
-   ========================================================================== */
+        /* Container principal do game */
+        .game-container {
+            max-width: 850px;
+            width: 100%;
+            background: #2f6b2c;
+            border-radius: 70px;
+            padding: 22px 18px 30px 18px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.5), inset 0 1px 4px rgba(255, 255, 190, 0.8);
+            border: 1px solid #caf0a8;
+            transition: all 0.2s;
+        }
 
-/* --- Reset e Configurações de Base --- */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-}
+        /* Card principal estilo papel reciclado */
+        .game-paper {
+            background: #fff9ef;
+            border-radius: 55px;
+            padding: 20px 22px 28px;
+            box-shadow: inset 0 0 0 3px #ffffe0, 0 18px 24px rgba(0, 0, 0, 0.25);
+        }
 
-body {
-    background-color: #f1f8e9; /* Verde folha bem claro */
-    background-image: radial-gradient(#dcedc8 1px, transparent 1px);
-    background-size: 20px 20px; /* Textura sutil de fundo */
-    color: #2e7d32; /* Verde escuro para leitura confortável */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 20px;
-}
+        /* Cabeçalho animado */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #3fa52c, #f5b042, #3c9e2d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+            filter: drop-shadow(2px 2px 6px rgba(0,0,0,0.1));
+            animation: tituloPulse 2s infinite;
+        }
+        @keyframes tituloPulse {
+            0% { opacity: 0.95; text-shadow: 0 0 0px #b9f56b; }
+            50% { opacity: 1; text-shadow: 0 0 5px #c4ff77; }
+            100% { opacity: 0.95; }
+        }
+        .subtitle {
+            background: #dcf5b0;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #2a6b1f;
+            margin-top: 8px;
+            box-shadow: inset 0 -1px 0 #9ebe6b, 0 2px 6px rgba(0,0,0,0.05);
+        }
 
-/* --- Container Principal do Jogo --- */
-.game-container {
-    background: #ffffff;
-    border: 3px solid #81c784;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.15);
-    padding: 30px;
-    width: 100%;
-    max-width: 700px;
-    transition: all 0.3s ease;
-}
+        /* Recursos - barra eco */
+        .resources {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            background: #e2d5ae;
+            padding: 12px 20px;
+            border-radius: 100px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            box-shadow: inset 0 1px 5px #b3a06a, 0 6px 10px rgba(0,0,0,0.1);
+        }
+        .resource-card {
+            background: #2b2a22;
+            border-radius: 50px;
+            padding: 5px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffefc0;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: inset 0 1px 2px #6b6242, 0 4px 0 #13100b;
+            transition: transform 0.1s;
+        }
+        .resource-card:hover {
+            transform: scale(1.02);
+        }
+        .resource-card span:first-child {
+            font-size: 1.7rem;
+        }
+        .resource-card .valor {
+            font-family: monospace;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffdd88;
+            letter-spacing: 1px;
+        }
 
-/* --- Cabeçalho e Títulos --- */
-header, .game-header {
-    text-align: center;
-    margin-bottom: 25px;
-    border-bottom: 2px dashed #c8e6c9;
-    padding-bottom: 15px;
-}
+        /* Grade das parcelas com efeitos CSS incríveis */
+        .farm-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin: 20px 0 18px;
+        }
+        @media (min-width: 550px) {
+            .farm-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
 
-h1 {
-    color: #1b5e20;
-    font-size: 2.2rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-}
+        /* Estilo de cada terreno */
+        .plot {
+            background: #bc8f5a;
+            background-image: radial-gradient(circle at 30% 40%, #d6a668 2.5%, transparent 3%);
+            background-size: 24px 24px;
+            border-radius: 35px;
+            aspect-ratio: 1 / 0.95;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s linear;
+            box-shadow: 0 12px 0 #5a3e24, inset 0 1px 5px #fff0bc;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* efeito de luz ao passar mouse */
+        .plot::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,250,180,0.3), transparent);
+            transition: left 0.4s;
+            pointer-events: none;
+        }
+        .plot:hover::after {
+            left: 100%;
+        }
+        .plot:active {
+            transform: translateY(5px);
+            box-shadow: 0 6px 0 #5a3e24;
+        }
 
-h1 span {
-    color: #4caf50; /* Destaque para a sustentabilidade */
-}
+        .plant-icon {
+            font-size: 3.3rem;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.3));
+            transition: all 0.2s;
+        }
+        .stage-text {
+            background: #2f2a1ce0;
+            backdrop-filter: blur(5px);
+            padding: 4px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #fbffd3;
+            margin-top: 6px;
+        }
 
-.subtitle {
-    color: #66bb6a;
-    font-size: 1.1rem;
-    margin-top: 5px;
-}
+        /* Botões estilizados (CSS puro com gradientes) */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 15px 0 18px;
+        }
+        .btn-eco {
+            background: linear-gradient(to bottom, #ffde9c, #f7bc45);
+            border: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 80px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.07s linear;
+            box-shadow: 0 6px 0 #b4622a;
+            color: #2e4a1f;
+            font-family: inherit;
+        }
+        .btn-eco:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #b4622a;
+        }
+        .btn-green {
+            background: linear-gradient(to bottom, #7fdb5a, #4fae32);
+            box-shadow: 0 6px 0 #2f6e1f;
+            color: white;
+        }
+        .btn-solar {
+            background: linear-gradient(145deg, #5ac8e8, #2f92b3);
+            box-shadow: 0 6px 0 #1d637f;
+            color: #02212e;
+        }
 
-/* --- Painel de Status / Placar --- */
-.score-board, .status-panel {
-    display: flex;
-    justify-content: space-between;
-    background: #e8f5e9;
-    padding: 12px 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    font-weight: bold;
-    font-size: 1.05rem;
-    border: 1px solid #c8e6c9;
-}
+        /* Medidor de sustentabilidade (CSS animado) */
+        .meter-wrapper {
+            background: #436d36;
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            margin-bottom: 12px;
+            box-shadow: inset 0 1px 4px #1f3a18, 0 5px 8px rgba(0,0,0,0.2);
+        }
+        .meter-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #fdf8cf;
+            font-weight: bold;
+        }
+        .meter-bar-bg {
+            flex: 1;
+            height: 26px;
+            background: #4b3a24;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px #241f10;
+        }
+        .meter-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #baff76, #46b32b);
+            border-radius: 60px;
+            transition: width 0.25s ease-out;
+            position: relative;
+        }
+        .meter-fill::after {
+            content: "🌿";
+            position: absolute;
+            right: 4px;
+            top: -2px;
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
 
-.score-value {
-    color: #1b5e20;
-}
+        /* Mensagem com estilo */
+        .msg-area {
+            background: #2c5422;
+            border-radius: 40px;
+            padding: 12px 18px;
+            font-size: 0.85rem;
+            text-align: center;
+            color: #f2ffdf;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+            margin-top: 12px;
+        }
+        /* Footer com selos */
+        .eco-footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 18px;
+            color: #ceedac;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+        }
 
-/* --- Área de Cards / Opções de Tomada de Decisão --- */
-.options-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
-    margin-bottom: 25px;
-}
+        /* Animações CSS extras */
+        @keyframes bounceSoft {
+            0% { transform: scale(1);}
+            80% { transform: scale(1.02);}
+            100% { transform: scale(1);}
+        }
+        .harvest-effect {
+            animation: bounceSoft 0.2s ease;
+        }
 
-/* Card Padrão (Estado Neutro) */
-.decision-card {
-    background: #fafafa;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    padding: 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    transition: all 0.2s ease-in-out;
-}
+        @media (max-width: 500px) {
+            .plant-icon { font-size: 2.2rem; }
+            .resource-card .valor { font-size: 1.2rem; }
+            .btn-eco { font-size: 0.7rem; padding: 6px 12px; }
+            .plot { border-radius: 25px; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="game-paper">
+        <div class="header">
+            <h1>🌾 AGRO FORTE ♻️ SUSTENTÁVEL</h1>
+            <div class="subtitle">🌱 Plantio regenerativo | Solo Vivo + Colheita Justa</div>
+        </div>
 
-.decision-card:hover {
-    transform: translateY(-2px);
-    border-color: #a5d6a7;
-    background: #ffffff;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-}
+        <!-- RECURSOS DO JOGO -->
+        <div class="resources">
+            <div class="resource-card"><span>🥬</span><span class="valor" id="foodValue">0</span></div>
+            <div class="resource-card"><span>💧</span><span class="valor" id="waterValue">145</span></div>
+            <div class="resource-card"><span>✨</span><span class="valor" id="ecoValue">12</span></div>
+        </div>
 
-.card-icon {
-    font-size: 2rem;
-    background: #f1f8e9;
-    padding: 10px;
-    border-radius: 50px;
-    min-width: 55px;
-    text-align: center;
-}
+        <!-- CAMPOS DE CULTIVO (4 parcelas) -->
+        <div class="farm-grid" id="farmGrid"></div>
 
-.card-content h3 {
-    color: #2e7d32;
-    font-size: 1.2rem;
-    margin-bottom: 4px;
-}
+        <!-- AÇÕES ECO SUSTENTÁVEIS (CSS puro interativo) -->
+        <div class="actions">
+            <button class="btn-eco" id="aduboBtn">🌿 Adubar Orgânico (-8💧 +ECO)</button>
+            <button class="btn-eco btn-green" id="colherBtn">✂️ Colheita Sustentável</button>
+            <button class="btn-eco btn-solar" id="solarBtn">☀️ Energia Solar (++💧 ++✨)</button>
+        </div>
 
-.card-content p {
-    color: #616161;
-    font-size: 0.9rem;
-    line-height: 1.4;
-}
+        <!-- BARRA DE SUSTENTABILIDADE COM CSS DINÂMICO -->
+        <div class="meter-wrapper">
+            <div class="meter-label">🌍 Índice AgroEco <span>🌱</span></div>
+            <div class="meter-bar-bg"><div class="meter-fill" id="sustFill"></div></div>
+            <div id="sustPercentDisplay" style="color:#ddf5b2; font-weight:bold;">0%</div>
+        </div>
 
-/* --- Classes de Feedback (Para você aplicar via Java/JS mudando a classe do elemento) --- */
+        <div class="msg-area" id="messageBox">
+            🌾 Clique em uma parcela para plantar! Use ações verdes e fortaleça a terra.
+        </div>
+        <div class="eco-footer">
+            <span>✅ Agrofloresta Ativa</span> <span>🐝 Biodiversidade</span> <span>🌞 Energia Limpa</span>
+        </div>
+    </div>
+</div>
 
-/* Quando a escolha sustentável é selecionada/correta */
-.decision-card.success-state {
-    background-color: #e8f5e9;
-    border-color: #4caf50;
-    box-shadow: 0 0 10px rgba(76, 175, 80, 0.2);
-}
-.decision-card.success-state h3 { color: #1b5e20; }
+<script>
+    // ==================== JOGO AGRO FORTE SUSTENTÁVEL (JavaScript) ====================
+    // Conceitos: 4 parcelas, estágios: 0 (terra), 1 (broto), 2 (crescimento), 3 (madura)
+    // Mecânicas sustentáveis:
+    // - Plantar (click na parcela vazia): custa água (diminui conforme sustentabilidade)
+    // - Regar (click em broto/crescimento): custo água reduzido, avança estágio e aumenta sustentabilidade
+    // - Adubação verde: acelera planta em crescimento (estágio 1 ou 2) e dá muitos pontos eco/sust
+    // - Colheita justa: colhe todas maduras com bônus de sustentabilidade
+    // - Energia solar: gera água e pontos sustentáveis
+    // - Sustentabilidade (0-100): afeta bônus de colheita, custo de recursos e eventos naturais
 
-/* Quando a escolha é prejudicial/incorreta */
-.decision-card.danger-state {
-    background-color: #ffebee;
-    border-color: #ef5350;
-    box-shadow: 0 0 10px rgba(239, 83, 80, 0.2);
-}
-.decision-card.danger-state h3 { color: #c62828; }
-.decision-card.danger-state .card-icon { background: #ffdee2; }
-
-/* --- Botões do Jogo --- */
-.btn-action {
-    display: block;
-    width: 100%;
-    background: #4caf50;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s ease;
-    text-align: center;
-}
-
-.btn-action:hover {
-    background: #388e3c;
-}
-
-.btn-action:disabled {
-    background: #bdbdbd;
-    cursor: not-allowed;
-}
-
-/* --- Telas de Alerta e Mensagens Finais --- */
-.alert-box {
-    padding: 15px;
-    border-radius: 8px;
-    margin-top: 20px;
-    text-align: center;
-    font-weight: 600;
-    display: none; /* Controle o display via seu código Java/JS */
-}
-
-.alert-box.victory {
-    display: block;
-    background-color: #c8e6c9;
-    color: #1b5e20;
-    border: 2px solid #4caf50;
-}
-
-.alert-box.game-over {
-    display: block;
-    background-color: #ffcdd2;
-    color: #b71c1c;
-    border: 2px solid #ef5350;
-}
-
-/* --- Responsividade para telas menores --- */
-@media (max-width: 480px) {
-    .game-container {
-        padding: 15px;
+    let plots = [
+        { stage: 0 },  // 0 = terra fértil
+        { stage: 0 },
+        { stage: 0 },
+        { stage: 0 }
+    ];
+    
+    let water = 145;
+    let food = 0;
+    let ecoPoints = 12;
+    let sustainability = 58;   // nível inicial equilibrado
+    let dayCounter = 0;
+    
+    // Elementos DOM
+    const foodSpan = document.getElementById('foodValue');
+    const waterSpan = document.getElementById('waterValue');
+    const ecoSpan = document.getElementById('ecoValue');
+    const sustFill = document.getElementById('sustFill');
+    const sustPercentSpan = document.getElementById('sustPercentDisplay');
+    const messageDiv = document.getElementById('messageBox');
+    const farmContainer = document.getElementById('farmGrid');
+    
+    // Funções auxiliares de UI
+    function updateUI() {
+        foodSpan.innerText = Math.floor(food);
+        waterSpan.innerText = Math.floor(water);
+        ecoPoints = Math.max(0, ecoPoints);
+        ecoSpan.innerText = Math.floor(ecoPoints);
+        sustainability = Math.min(100, Math.max(0, sustainability));
+        const percent = Math.floor(sustainability);
+        sustFill.style.width = percent + "%";
+        sustPercentSpan.innerText = percent + "%";
     }
-    h1 {
-        font-size: 1.8rem;
+    
+    function setMessage(msg, isWarning = false) {
+        messageDiv.innerHTML = (isWarning ? "⚠️ " : "🌿 ") + msg;
+        setTimeout(() => {
+            if (messageDiv.innerHTML === (isWarning ? "⚠️ " : "🌿 ") + msg) {
+                messageDiv.innerHTML = "🌾 Solo equilibrado = futuro agro forte! Pratique sustentabilidade.";
+            }
+        }, 3200);
     }
-    .decision-card {
-        flex-direction: column;
-        text-align: center;
+    
+    // Renderizar parcelas com estilo CSS puro
+    function renderPlots() {
+        farmContainer.innerHTML = '';
+        for (let i = 0; i < plots.length; i++) {
+            const plot = plots[i];
+            const plotDiv = document.createElement('div');
+            plotDiv.classList.add('plot');
+            
+            let icon = '';
+            let label = '';
+            switch (plot.stage) {
+                case 0: icon = '🌱'; label = 'Terra pronta'; break;
+                case 1: icon = '🌿'; label = 'Broto ecológico'; break;
+                case 2: icon = '🌾'; label = 'Crescimento forte'; break;
+                case 3: icon = '🌽'; label = 'Madura! 🌟'; break;
+                default: icon = '🪴'; label = 'Solo';
+            }
+            const iconSpan = document.createElement('div');
+            iconSpan.className = 'plant-icon';
+            iconSpan.innerText = icon;
+            const stageSpan = document.createElement('div');
+            stageSpan.className = 'stage-text';
+            stageSpan.innerText = label;
+            plotDiv.appendChild(iconSpan);
+            plotDiv.appendChild(stageSpan);
+            
+            // Evento de clique: interação (plantar ou regar)
+            plotDiv.addEventListener('click', (function(idx) {
+                return () => interagirComParcela(idx);
+            })(i));
+            
+            farmContainer.appendChild(plotDiv);
+        }
     }
-}
+    
+    // Lógica principal de interação com a parcela
+    function interagirComParcela(idx) {
+        const parcela = plots[idx];
+        
+        // Caso 1: Terra vazia (estágio 0) -> Plantar
+        if (parcela.stage === 0) {
+            let custoPlantio = 12;
+            if (sustainability >= 70) custoPlantio = 8;
+            else if (sustainability <= 25) custoPlantio = 18;
+            
+            if (water >= custoPlantio) {
+                water -= custoPlantio;
+                parcela.stage = 1;
+                let ecoGain = 2;
+                let sustGain = 2;
+                ecoPoints += ecoGain;
+                sustainability = Math.min(100, sustainability + sustGain);
+                setMessage(`🌱 Plantio agroecológico na parcela ${idx+1}! -${custoPlantio}💧 +${ecoGain}✨ +${sustGain}% sustentabilidade.`);
+                updateUI();
+                renderPlots();
+                aplicarAnimacaoParcela(idx);
+            } else {
+                setMessage(`💧 Água insuficiente! Necessário ${custoPlantio} L. Use energia solar.`, true);
+            }
+            return;
+        }
+        
+        // Caso 2: estágio 1 ou 2 -> Regar (crescimento natural)
+        if (parcela.stage === 1 || parcela.stage === 2) {
+            let custoRega = 5;
+            if (sustainability >= 65) custoRega = 3;
+            else if (sustainability <= 20) custoRega = 8;
+            
+            if (water >= custoRega) {
+                water -= custoRega;
+                parcela.stage = Math.min(3, parcela.stage + 1);
+                let sustBonus = 3;
+                sustainability = Math.min(100, sustainability + sustBonus);
+                ecoPoints += 1;
+                const fase = (parcela.stage === 3) ? "madura!" : "cresceu";
+                setMessage(`💧 Rega inteligente! Parcela ${idx+1} agora está ${fase}. +${sustBonus}% sustentabilidade.`);
+                updateUI();
+                renderPlots();
+                aplicarAnimacaoParcela(idx);
+            } else {
+                setMessage(`🚱 Sem água para regar! Água é vida, invista em energia solar.`, true);
+            }
+            return;
+        }
+        
+        // Caso estágio 3 -> madura: aviso para usar botão de colheita coletiva
+        if (parcela.stage === 3) {
+            setMessage(`🌽 Parcela ${idx+1} está pronta! Use "Colheita Sustentável" para ganhar bônus ecológico.`);
+        }
+    }
+    
+    // Pequeno efeito visual de clique (CSS)
+    function aplicarAnimacaoParcela(idx) {
+        const plotsDiv = document.querySelectorAll('.plot');
+        if (plotsDiv[idx]) {
+            plotsDiv[idx].style.transform = 'scale(0.97)';
+            setTimeout(() => {
+                if (plotsDiv[idx]) plotsDiv[idx].style.transform = '';
+            }, 120);
+        }
+    }
+    
+    // ADUBO ORGÂNICO (acelera estágios)
+    function adubarOrganico() {
+        let custoAgua = 8;
+        if (sustainability < 30) custoAgua = 12;
+        if (water < custoAgua) {
+            setMessage(`💧 Água insuficiente para adubação orgânica (${custoAgua} L).`, true);
+            return;
+        }
+        
+        let targetIndex = -1;
+        for (let i = 0; i < plots.length; i++) {
+            if (plots[i].stage === 1 || plots[i].stage === 2) {
+                targetIndex = i;
+                break;
+            }
+        }
+        if (targetIndex === -1) {
+            setMessage(`🌿 Nenhuma planta em crescimento para adubar. Plante primeiro!`, true);
+            return;
+        }
+        
+        water -= custoAgua;
+        plots[targetIndex].stage = Math.min(3, plots[targetIndex].stage + 1);
+        let ganhoEco = 5;
+        let ganhoSust = 7;
+        ecoPoints += ganhoEco;
+        sustainability = Math.min(100, sustainability + ganhoSust);
+        setMessage(`🌱 Adubo verde aplicado na parcela ${targetIndex+1}! Avançou estágio. +${ganhoEco}✨ +${ganhoSust}% sustentabilidade.`);
+        updateUI();
+        renderPlots();
+    }
+    
+    // COLHEITA SUSTENTÁVEL (com bônus de sustentabilidade)
+    function colheitaSustentavel() {
+        let colhidos = 0;
+        let totalComida = 0;
+        let totalEco = 0;
+        
+        // Bônus baseado na % de sustentabilidade
+        let multiplicador = 1.0;
+        let ecoAdicional = 0;
+        if (sustainability >= 80) {
+            multiplicador = 1.7;
+            ecoAdicional = 7;
+            setMessage("✨ BÔNUS MÁXIMO! Sustentabilidade alta rende colheita farta!");
+        } else if (sustainability >= 60) {
+            multiplicador = 1.4;
+            ecoAdicional = 4;
+        } else if (sustainability >= 35) {
+            multiplicador = 1.1;
+            ecoAdicional = 2;
+        } else {
+            multiplicador = 0.75;
+            ecoAdicional = 0;
+            setMessage("⚠️ Baixa sustentabilidade: colheita reduzida. Invista em práticas verdes.");
+        }
+        
+        for (let i = 0; i < plots.length; i++) {
+            if (plots[i].stage === 3) {
+                let baseAlimento = 14;
+                let ganhoComida = Math.floor(baseAlimento * multiplicador);
+                totalComida += ganhoComida;
+                totalEco += (4 + ecoAdicional);
+                plots[i].stage = 0;  // volta a terra fértil
+                colhidos++;
+            }
+        }
+        
+        if (colhidos === 0) {
+            setMessage(`Nenhuma planta madura para colher. Plante, regue ou adube!`, true);
+            return;
+        }
+        
+        food += totalComida;
+        ecoPoints += totalEco;
+        let regeneracaoSolo = colhidos * 3;
+        sustainability = Math.min(100, sustainability + regeneracaoSolo);
+        updateUI();
+        renderPlots();
+        setMessage(`🎉 Colheita justa! +${totalComida}🥬 alimentos, +${totalEco}✨ +${regeneracaoSolo}% sustentabilidade.`);
+        // efeito especial
+        document.querySelector('.game-paper').classList.add('harvest-effect');
+        setTimeout(() => document.querySelector('.game-paper').classList.remove('harvest-effect'), 250);
+    }
+    
+    // ENERGIA SOLAR (renovável)
+    function energiaSolar() {
+        let aguaBonus = 12;
+        let ecoBonus = 7;
+        let sustBonus = 6;
+        if (sustainability >= 75) {
+            aguaBonus = 17;
+            ecoBonus = 11;
+            sustBonus = 9;
+        } else if (sustainability <= 25) {
+            aguaBonus = 8;
+            ecoBonus = 4;
+            sustBonus = 3;
+        }
+        water += aguaBonus;
+        ecoPoints += ecoBonus;
+        sustainability = Math.min(100, sustainability + sustBonus);
+        updateUI();
+        setMessage(`☀️ Sistema solar fotovoltaico ativado! +${aguaBonus}💧, +${ecoBonus}✨, +${sustBonus}% sustentabilidade.`);
+        renderPlots();
+    }
+    
+    // Ciclo passivo de eventos ecológicos (a cada 12 segundos)
+    let passiveInterval;
+    function startPassiveEcoCycle() {
+        if (passiveInterval) clearInterval(passiveInterval);
+        passiveInterval = setInterval(() => {
+            // Erosão ou regeneração baseada na sustentabilidade
+            if (sustainability < 25 && water > 0) {
+                let perda = Math.min(3, water);
+                water = Math.max(0, water - perda);
+                setMessage(`⚠️ Solo vulnerável! Erosão: -${perda} 💧. Aumente sustentabilidade.`, false);
+                updateUI();
+            } else if (sustainability > 75 && water < 180) {
+                let ganhoChuva = 3;
+                water += ganhoChuva;
+                setMessage(`🌧️ Captação de água da chuva (solo saudável) +${ganhoChuva}💧.`, false);
+                updateUI();
+            }
+            
+            // Plantas maduras geram pequeno benefício de eco (serviços ambientais)
+            let maduras = plots.filter(p => p.stage === 3).length;
+            if (maduras > 0 && sustainability < 98) {
+                let ganhoPassivo = Math.min(2, maduras);
+                ecoPoints += ganhoPassivo;
+                setMessage(`🐝 Polinização natural! +${ganhoPassivo} pontos eco pela biodiversidade.`, false);
+                updateUI();
+            }
+            
+            // Se houver pelo menos 2 plantas em crescimento, sustentabilidade aumenta 1 ponto
+            let plantasCrescendo = plots.filter(p => p.stage === 1 || p.stage === 2).length;
+            if (plantasCrescendo >= 2 && sustainability < 100) {
+                sustainability = Math.min(100, sustainability + 1);
+                updateUI();
+            }
+            updateUI();
+        }, 13000);
+    }
+    
+    // Botões de eventos
+    document.getElementById('aduboBtn').addEventListener('click', adubarOrganico);
+    document.getElementById('colherBtn').addEventListener('click', colheitaSustentavel);
+    document.getElementById('solarBtn').addEventListener('click', energiaSolar);
+    
+    // Inicialização do jogo
+    function iniciarJogo() {
+        plots = [
+            { stage: 0 }, { stage: 0 }, { stage: 0 }, { stage: 0 }
+        ];
+        water = 145;
+        food = 0;
+        ecoPoints = 12;
+        sustainability = 58;
+        updateUI();
+        renderPlots();
+        setMessage("🌾 Bem-vindo ao Agro Forte! Clique na terra para plantar e use práticas sustentáveis.");
+        if (passiveInterval) clearInterval(passiveInterval);
+        startPassiveEcoCycle();
+    }
+    
+    iniciarJogo();
+</script>
+</body>
+</html>
